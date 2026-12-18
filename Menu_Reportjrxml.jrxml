@@ -1,0 +1,105 @@
+<!-- Created with Jaspersoft Studio version 7.1.1.final using JasperReports Library version 7.1.1-e809d955  -->
+<jasperReport name="Menu_Reportjrxml" language="java" dpi="72" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ced95029-b569-4027-895c-af2843a4e088">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Menu.jrdax"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50.0" bold="true"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18.0"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12.0" bold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12.0"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle backcolor="#E6DAC3">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<query language="SQL"><![CDATA[SELECT o.item_id, m.name,SUM(o.quantity) AS total_quantity,SUM(o.quantity * m.price) AS total_value
+FROM orders AS o
+JOIN menu_items AS m ON o.item_id = m.item_id
+GROUP BY o.item_id, m.name]]></query>
+	<field name="name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="name"/>
+		<property name="com.jaspersoft.studio.field.label" value="name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="menu_items"/>
+	</field>
+	<field name="total_quantity" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="total_quantity"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_quantity"/>
+	</field>
+	<field name="total_value" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_value"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_value"/>
+	</field>
+	<group name="Group1">
+		<expression><![CDATA[$F{name}]]></expression>
+		<groupHeader>
+			<band height="37">
+				<element kind="frame" uuid="df26104b-a7fc-458f-8a21-50b13c7c7736" x="-21" y="7" width="597" height="24" forecolor="#E6A5E3" backcolor="#EBBFF2" mode="Opaque">
+					<element kind="rectangle" uuid="369745f3-8095-4b8b-8b7a-38e42b7aef67" x="21" y="0" width="36" height="24" backcolor="#74268C" mode="Opaque">
+						<pen lineWidth="0.0"/>
+					</element>
+					<element kind="textField" uuid="ef0a10c7-2940-4ac1-a69e-db1a00ae6f2e" x="60" y="0" width="158" height="24" forecolor="#694575" bold="true" style="SubTitle">
+						<expression><![CDATA[$F{name}]]></expression>
+					</element>
+					<element kind="staticText" uuid="90bcccaf-dded-4376-8cdd-0cd1dabf6143" x="218" y="-25" width="160" height="23" forecolor="#91679E" fontSize="14.0" hTextAlign="Center" style="Column header">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0f62589a-8482-4226-8b17-a02ccf9087b0"/>
+						<text><![CDATA[total_quantity]]></text>
+					</element>
+					<element kind="staticText" uuid="472b4cad-fbf8-402f-8e12-71b2a042b3ff" x="420" y="-26" width="126" height="24" forecolor="#9864A3" fontSize="14.0" hTextAlign="Center" style="Column header">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e6ea4a35-7e1e-4bef-b1b2-e8bb752c54d7"/>
+						<text><![CDATA[total_value]]></text>
+					</element>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="6"/>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="136" splitType="Stretch">
+		<element kind="staticText" uuid="f0bfb1ea-a85a-47cd-a1a4-43f22b45e80f" x="100" y="62" width="339" height="42" forecolor="#9D7D9E" fontSize="20.0" hTextAlign="Right">
+			<text><![CDATA[A Look at What’s on the Menu]]></text>
+		</element>
+		<element kind="staticText" uuid="1a652692-054a-40f3-ade5-68d8da36626d" x="162" y="0" width="263" height="62" forecolor="#811B8C" fontSize="35.0" vTextAlign="Middle" style="Title">
+			<text><![CDATA[Menu Items sales]]></text>
+		</element>
+	</title>
+	<pageHeader splitType="Stretch"/>
+	<columnHeader height="16" splitType="Stretch">
+		<element kind="line" uuid="1a61a836-d137-48b1-ad67-6ff64600bf93" x="0" y="15" width="555" height="1" positionType="FixRelativeToBottom">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<element kind="frame" uuid="a98495d8-3c8d-4fa0-81f5-30c3efc2f766" x="0" y="0" width="555" height="15" forecolor="#682194" mode="Opaque" style="Row">
+				<element kind="textField" uuid="a70b6c1c-d883-46b8-9dac-a9b292be55a3" x="227" y="-25" width="140" height="15" forecolor="#682985" textAdjust="StretchHeight" style="Detail">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0f62589a-8482-4226-8b17-a02ccf9087b0"/>
+					<expression><![CDATA[$F{total_quantity}]]></expression>
+				</element>
+				<element kind="textField" uuid="901555b6-73fa-4681-9444-b29ce9b18f42" x="422" y="-22" width="118" height="15" forecolor="#702C8F" textAdjust="StretchHeight" linkType="None" linkTarget="Self" style="Detail">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e6ea4a35-7e1e-4bef-b1b2-e8bb752c54d7"/>
+					<expression><![CDATA[$F{total_value}]]></expression>
+				</element>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch">
+		<element kind="line" uuid="fa45a887-615a-4d84-a2d7-8a2219671b3c" x="0" y="3" width="555" height="1" positionType="FixRelativeToBottom">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+	</columnFooter>
+	<pageFooter height="25" splitType="Stretch">
+		<element kind="frame" uuid="183682bc-d976-4756-83e0-6625a3f98ed1" x="-21" y="1" width="597" height="24" forecolor="#D0B48E" backcolor="#ECD8F2" mode="Opaque">
+			<element kind="textField" uuid="0193f9b3-1559-491a-8580-b6988863b6a1" x="533" y="0" width="40" height="20" forecolor="#6C4575" fontSize="10.0" evaluationTime="Report" bold="false" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+			</element>
+			<element kind="textField" uuid="d00b105e-494b-418b-8ac9-8b1b4824f4f0" x="453" y="0" width="80" height="20" forecolor="#744575" fontSize="10.0" bold="false" hTextAlign="Right" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></expression>
+			</element>
+			<element kind="textField" uuid="0616f3fe-0354-456f-8911-ec30ec51a5ae" x="22" y="1" width="197" height="20" forecolor="#8B4B96" fontSize="10.0" pattern="EEEEE dd MMMMM yyyy" bold="false" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA[new java.util.Date()]]></expression>
+			</element>
+		</element>
+	</pageFooter>
+	<summary splitType="Stretch"/>
+</jasperReport>

@@ -1,0 +1,112 @@
+<!-- Created with Jaspersoft Studio version 7.1.1.final using JasperReports Library version 7.1.1-e809d955  -->
+<jasperReport name="rawan" language="java" dpi="72" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ced95029-b569-4027-895c-af2843a4e088">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Menu.jrdax"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50.0" bold="true"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18.0"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12.0" bold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12.0"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle backcolor="#E6DAC3">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<query language="SQL"><![CDATA[SELECT
+    TO_CHAR(DATE_TRUNC('day', date_time), 'FMDay') AS weekday,
+    DATE_TRUNC('day', date_time) AS report_date,
+    SUM(amount) AS total_amount
+FROM public.wallet_transactions
+WHERE type = 'ADD'
+GROUP BY DATE_TRUNC('day', date_time)
+ORDER BY report_date]]></query>
+	<field name="weekday" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="weekday"/>
+		<property name="com.jaspersoft.studio.field.label" value="weekday"/>
+	</field>
+	<field name="report_date" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="report_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="report_date"/>
+	</field>
+	<field name="total_amount" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_amount"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_amount"/>
+	</field>
+	<group name="Group1">
+		<expression><![CDATA[$F{weekday}]]></expression>
+		<groupHeader>
+			<band height="29">
+				<element kind="frame" uuid="df26104b-a7fc-458f-8a21-50b13c7c7736" x="-21" y="-10" width="597" height="24" forecolor="#B89F7D" backcolor="#EBCAE9" mode="Opaque">
+					<element kind="rectangle" uuid="369745f3-8095-4b8b-8b7a-38e42b7aef67" x="21" y="0" width="36" height="24" backcolor="#744575" mode="Opaque">
+						<pen lineWidth="0.0"/>
+					</element>
+					<element kind="textField" uuid="ef0a10c7-2940-4ac1-a69e-db1a00ae6f2e" x="57" y="2" width="140" height="24" forecolor="#825494" fontName="Baskerville Old Face" bold="true" hTextAlign="Center" vTextAlign="Middle" style="SubTitle">
+						<expression><![CDATA[$F{weekday}]]></expression>
+					</element>
+					<element kind="textField" uuid="a1225b1f-5af9-4289-9f7a-1ad488bea9f4" x="200" y="2" width="220" height="22" forecolor="#7A468A" fontName="Bell MT" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="SubTitle">
+						<expression><![CDATA[$F{report_date}]]></expression>
+					</element>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="6"/>
+		</groupFooter>
+	</group>
+	<group name="Group2">
+		<expression><![CDATA[$F{report_date}]]></expression>
+		<groupHeader>
+			<band height="30"/>
+		</groupHeader>
+	</group>
+	<group name="total_amount" reprintHeaderOnEachColumn="true">
+		<expression><![CDATA[$F{total_amount}]]></expression>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="143" splitType="Stretch">
+		<element kind="staticText" uuid="1a652692-054a-40f3-ade5-68d8da36626d" x="20" y="0" width="519" height="99" forecolor="#674573" fontName="MingLiU-ExtB" fontSize="35.0" hTextAlign="Center" vTextAlign="Middle" style="Title">
+			<text><![CDATA[Daily Wallet Transactions]]></text>
+		</element>
+		<element kind="staticText" uuid="88d4231e-f014-4b0d-b871-1737ba63a1ae" x="121" y="80" width="311" height="39" forecolor="#A37CA6" fontName="Times New Roman" hTextAlign="Center" vTextAlign="Middle" style="SubTitle">
+			<text><![CDATA[A daily summary of added amounts by source and weekday]]></text>
+		</element>
+		<element kind="staticText" uuid="354b46fe-bad0-4af7-bcba-366669e0ec0f" x="439" y="114" width="100" height="26" forecolor="#BD7EBA" fontSize="14.0" hTextAlign="Center" vTextAlign="Middle">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d2854d01-b456-41af-8363-5a38aa96bfff"/>
+			<text><![CDATA[total_amount]]></text>
+		</element>
+	</title>
+	<pageHeader splitType="Stretch"/>
+	<columnHeader height="16" splitType="Stretch">
+		<element kind="line" uuid="1a61a836-d137-48b1-ad67-6ff64600bf93" x="0" y="15" width="555" height="1" positionType="FixRelativeToBottom">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="17" splitType="Stretch">
+			<element kind="frame" uuid="a98495d8-3c8d-4fa0-81f5-30c3efc2f766" x="0" y="0" width="555" height="15" mode="Opaque" style="Row">
+				<element kind="textField" uuid="9b10d39c-d44f-4afe-afaa-62cdbf31bdac" x="432" y="-79" width="108" height="42" forecolor="#7C3680" fontSize="12.0" linkType="None" linkTarget="Self" hTextAlign="Center" vTextAlign="Middle">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d2854d01-b456-41af-8363-5a38aa96bfff"/>
+					<expression><![CDATA[$F{total_amount}]]></expression>
+				</element>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch">
+		<element kind="line" uuid="fa45a887-615a-4d84-a2d7-8a2219671b3c" x="0" y="3" width="555" height="1" positionType="FixRelativeToBottom">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+	</columnFooter>
+	<pageFooter height="25" splitType="Stretch">
+		<element kind="frame" uuid="183682bc-d976-4756-83e0-6625a3f98ed1" x="-21" y="1" width="597" height="24" forecolor="#DFA5E6" backcolor="#E8C7EB" mode="Opaque">
+			<element kind="textField" uuid="0193f9b3-1559-491a-8580-b6988863b6a1" x="533" y="0" width="40" height="20" forecolor="#B386BF" fontSize="10.0" evaluationTime="Report" bold="false" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+			</element>
+			<element kind="textField" uuid="d00b105e-494b-418b-8ac9-8b1b4824f4f0" x="453" y="0" width="80" height="20" forecolor="#6D4575" fontSize="10.0" bold="false" hTextAlign="Right" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></expression>
+			</element>
+			<element kind="textField" uuid="0616f3fe-0354-456f-8911-ec30ec51a5ae" x="22" y="1" width="197" height="20" forecolor="#A482AB" fontSize="10.0" pattern="EEEEE dd MMMMM yyyy" bold="false" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA[new java.util.Date()]]></expression>
+			</element>
+		</element>
+	</pageFooter>
+	<summary splitType="Stretch"/>
+</jasperReport>

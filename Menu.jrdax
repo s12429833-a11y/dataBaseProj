@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jdbcDataAdapter class="net.sf.jasperreports.data.jdbc.JdbcDataAdapterImpl">
+	<name>connection</name>
+	<classpath>C:\Users\hp\Downloads\postgresql-42.7.14.jar</classpath>
+	<driver>org.postgresql.Driver</driver>
+	<username>neondb_owner</username>
+	<password>fd790955-aea6-43cf-9d2d-bae1a2f97140</password>
+	<url>jdbc:postgresql://ep-plain-grass-bgk4y0k9-pooler.c-9.eu-central-1.aws.neon.tech:5432/neondb</url>
+	<database></database>
+	<savePassword>true</savePassword>
+	<serverAddress></serverAddress>
+</jdbcDataAdapter>
